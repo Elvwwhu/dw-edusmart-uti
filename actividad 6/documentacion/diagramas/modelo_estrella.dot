@@ -1,0 +1,10 @@
+graph estrella {
+ graph [bgcolor="white",rankdir=LR,splines=polyline,nodesep=.4,ranksep=.45]; node [shape=record,fontname="DejaVu Sans",fontsize=12,color="black",style=filled,fillcolor="#f2f2f2"]; edge [color="black",fontname="DejaVu Sans",fontsize=10];
+ tiempo [label="{DIM_TIEMPO|PK fecha\lanio\ltrimestre\lmes\l}"];
+ ubicacion [label="{DIM_UBICACION|PK id_sucursal\lnombre_sucursal\lciudad\lprovincia\l}"];
+ producto [label="{DIM_PRODUCTO|PK id_producto\lnombre_producto\lcategoria_producto\lsubcategoria*\l}"];
+ vendedor [label="{DIM_VENDEDOR|PK id_vendedor\lnombre_vendedor\l}"];
+ fact [fillcolor="white",label="{FACT_VENTAS|PK id_linea\lFK fecha_venta\lFK id_sucursal\lFK id_producto\lFK id_vendedor\l|monto_total\lcantidad_vendida\lcosto_unitario\ldescuento_aplicado\l}"];
+ {rank=same;tiempo;ubicacion} {rank=same;producto;vendedor}
+ tiempo -- fact [label="1:N"]; ubicacion -- fact [label="1:N"]; fact -- producto [label="N:1"]; fact -- vendedor [label="N:1"];
+}

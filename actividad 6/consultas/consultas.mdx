@@ -1,0 +1,9 @@
+-- Ejecutar cada consulta por separado en Schema Workbench / cliente MDX.
+-- A: Slice
+SELECT {[Measures].[Ventas]} ON COLUMNS FROM [VentasResumen] WHERE ([Ubicacion].[Quito]);
+-- B: Dice
+SELECT {[Measures].[Ventas]} ON COLUMNS FROM [VentasResumen] WHERE ([Tiempo].[Q1], [Producto].[Smartphones]);
+-- D: Pivot (medida por defecto Ventas)
+SELECT [Tiempo].[Trimestre].Members ON COLUMNS, [Ubicacion].[Ciudad].Members ON ROWS FROM [VentasResumen];
+-- C: Drill-down a mes, disponible cuando se cargue el detalle real
+SELECT {[Measures].[Ventas Brutas]} ON COLUMNS, [Tiempo].[Mes].Members ON ROWS FROM [VentasDetalle];

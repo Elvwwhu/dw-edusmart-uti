@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Schema name="ElectroIndoamerica">
+  <Cube name="VentasResumen" defaultMeasure="Ventas">
+    <Table schema="electro_olap" name="fact_resumen"/>
+    <Dimension name="Tiempo"><Hierarchy hasAll="true"><Level name="Trimestre" column="trimestre" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Dimension name="Ubicacion"><Hierarchy hasAll="true"><Level name="Ciudad" column="ciudad" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Dimension name="Producto"><Hierarchy hasAll="true"><Level name="Categoria" column="categoria" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Measure name="Ventas" column="ventas" aggregator="sum" formatString="#,##0.00"/>
+  </Cube>
+  <Cube name="VentasDetalle" defaultMeasure="Ventas Brutas">
+    <Table schema="electro_olap" name="v_ventas_detalle"/>
+    <Dimension name="Tiempo" foreignKey="fecha_venta" type="TimeDimension"><Hierarchy hasAll="true" primaryKey="fecha"><Table schema="electro_olap" name="dim_tiempo"/><Level name="Anio" column="anio" type="Integer" levelType="TimeYears" uniqueMembers="true"/><Level name="Trimestre" column="trimestre" type="Integer" levelType="TimeQuarters" uniqueMembers="false"/><Level name="Mes" column="mes" type="Integer" levelType="TimeMonths" uniqueMembers="false"/><Level name="Fecha" column="fecha" type="Date" levelType="TimeDays" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Dimension name="Ubicacion" foreignKey="id_sucursal"><Hierarchy hasAll="true" primaryKey="id_sucursal"><Table schema="electro_olap" name="dim_ubicacion"/><Level name="Provincia" column="provincia" uniqueMembers="true"/><Level name="Ciudad" column="ciudad" uniqueMembers="false"/><Level name="Sucursal" column="id_sucursal" nameColumn="nombre_sucursal" type="Integer" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Dimension name="Producto" foreignKey="id_producto"><Hierarchy hasAll="true" primaryKey="id_producto"><Table schema="electro_olap" name="dim_producto"/><Level name="Categoria" column="categoria_producto" uniqueMembers="true"/><Level name="Subcategoria" column="subcategoria" uniqueMembers="false"/><Level name="Producto" column="id_producto" nameColumn="nombre_producto" type="Integer" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Dimension name="Vendedor" foreignKey="id_vendedor"><Hierarchy hasAll="true" primaryKey="id_vendedor"><Table schema="electro_olap" name="dim_vendedor"/><Level name="Vendedor" column="id_vendedor" nameColumn="nombre_vendedor" type="Integer" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Measure name="Ventas Brutas" column="monto_total" aggregator="sum"/>
+    <Measure name="Cantidad" column="cantidad_vendida" aggregator="sum"/>
+    <Measure name="Costo Total" column="costo_total" aggregator="sum"/>
+    <Measure name="Margen Bruto" column="margen_bruto" aggregator="sum"/>
+    <Measure name="Ventas Netas" column="ventas_netas" aggregator="sum"/>
+    <Measure name="Descuento Promedio Pct" column="descuento_pct" aggregator="avg"/>
+  </Cube>
+</Schema>
